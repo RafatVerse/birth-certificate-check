@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1024" />
+  <title>Birth Registration Record Verification</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      background: #ffffff;
+      color: #000000;
+      font-family: "Noto Sans Bengali", "Hind Siliguri", Arial, Helvetica, sans-serif;
+    }
+    .viewport-stage {
+      width: 100%;
+      overflow-x: auto;
+      background: #ffffff;
+    }
+    .wrap {
+      width: 980px;
+      margin: 0 auto;
+      padding: 18px 20px 32px;
+      background: #ffffff;
+    }
+    .top-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .logo-placeholder {
+      width: 82px;
+      height: 82px;
+      flex: 0 0 82px;
+      border: 1.5px dashed #6b7280;
+      border-radius: 999px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #374151;
+      line-height: 1.15;
+    }
+    .logo-img {
+      width: 82px;
+      height: 82px;
+      flex: 0 0 82px;
+      object-fit: contain;
+      display: none;
+    }
+    .brand-text {
+      min-width: 0;
+    }
+    .org-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: #000000;
+      text-transform: uppercase;
+      line-height: 1.25;
+      letter-spacing: 0.2px;
+    }
+    .org-sub {
+      margin: 3px 0 0;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #374151;
+      text-transform: uppercase;
+      line-height: 1.2;
+      letter-spacing: 0.35px;
+    }
+    .section-bar {
+      width: 100%;
+      background: #d9edf7;
+      color: #000000;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 12px 12px;
+      border-top: 1px solid #bce8f1;
+      border-bottom: 1px solid #bce8f1;
+    }
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      background: #ffffff;
+    }
+    .meta-table tr.label-row td {
+      padding: 12px 8px 8px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #000000;
+      text-transform: uppercase;
+      background: #ffffff;
+      border-bottom: 1px solid #dfe6ec;
+    }
+    .meta-table tr.label-row.highlight-row td {
+      background: #d9edf7;
+      color: #000000;
+      border-bottom: 1px solid #bce8f1;
+    }
+    .meta-table tr.val-row td {
+      padding: 10px 8px 12px;
+      font-size: 20px;
+      font-weight: 600;
+      color: #000000;
+      text-transform: uppercase;
+      background: #ffffff;
+      border-bottom: 1px solid #d5dee6;
+    }
+    .center { text-align: center; }
+    .right { text-align: right; }
+
+    .record-wrap {
+      width: 100%;
+      margin-top: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .record-table {
+      flex: 1 1 auto;
+      min-width: 0;
+      border-collapse: collapse;
+      table-layout: fixed;
+      background: #ffffff;
+    }
+    .record-table td {
+      padding: 12px 8px;
+      font-size: 19px;
+      line-height: 1.35;
+      border-bottom: 1px solid #dfe6ec;
+      vertical-align: middle;
+      word-wrap: break-word;
+      background: #ffffff;
+      color: #000000;
+    }
+    .bn-label { width: 22%; color: #000000; font-weight: 500; }
+    .bn-val   { width: 24%; color: #000000; font-weight: 600; text-align: center; }
+    .en-label { width: 28%; color: #000000; font-weight: 500; text-transform: uppercase; }
+    .en-val   { width: 26%; color: #000000; font-weight: 600; text-transform: uppercase; text-align: center; }
+
+    .qr-col {
+      flex: 0 0 198px;
+      width: 198px;
+      padding-top: 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    #qrBox {
+      width: 190px;
+      height: 190px;
+      background: #ffffff;
+      padding: 5px;
+      border: 1px solid #d5dee6;
+    }
+    #qrBox canvas, #qrBox img {
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+    }
+    .footer-copy {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 15px;
+      color: #4b5563;
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport-stage" id="stage">
+    <div class="wrap" id="sheet">
+      <div class="top-brand">
+        <img id="govLogoImg" class="logo-img" alt="Government Logo" />
+        <div id="govLogoPlaceholder" class="logo-placeholder">LOGO<br/>URL</div>
+        <div class="brand-text">
+          <p class="org-title">Office of the Registrar General, Birth and Death Registration</p>
+          <p class="org-sub">Local Government Division</p>
+        </div>
+      </div>
+
+      <div class="section-bar">Birth Registration Record Verification</div>
+
+      <table class="meta-table">
+        <tr class="label-row">
+          <td>Registration Date</td>
+          <td class="center">Registration Office</td>
+          <td class="right">Issuance Date</td>
+        </tr>
+        <tr class="val-row">
+          <td>28 January 2025</td>
+          <td class="center">Zone 3</td>
+          <td class="right">03 February 2025</td>
+        </tr>
+        <tr class="label-row highlight-row">
+          <td>Date of Birth</td>
+          <td class="center">Birth Registration Number</td>
+          <td class="right">Sex</td>
+        </tr>
+        <tr class="val-row">
+          <td>16 Dec 2007</td>
+          <td class="center">48291730561827493</td>
+          <td class="right">Female</td>
+        </tr>
+      </table>
+
+      <div class="record-wrap">
+        <table class="record-table">
+          <tr>
+            <td class="bn-label">নিবন্ধিত ব্যক্তির<br/>নাম</td>
+            <td class="bn-val">সুলতানা<br/>আক্তার</td>
+            <td class="en-label">Registered Person<br/>Name</td>
+            <td class="en-val">Sultana<br/>Akter</td>
+          </tr>
+          <tr>
+            <td class="bn-label">জন্মস্থান</td>
+            <td class="bn-val">ময়মনসিংহ</td>
+            <td class="en-label">Place of Birth</td>
+            <td class="en-val">Mymensingh</td>
+          </tr>
+          <tr>
+            <td class="bn-label">মাতার নাম</td>
+            <td class="bn-val">মোসাঃ নূর নাহার</td>
+            <td class="en-label">Mother's Name</td>
+            <td class="en-val">MST NUR NAHAR</td>
+          </tr>
+          <tr>
+            <td class="bn-label">মাতার জাতীয়তা</td>
+            <td class="bn-val">বাংলাদেশী</td>
+            <td class="en-label">Mother's<br/>Nationality</td>
+            <td class="en-val">Bangladeshi</td>
+          </tr>
+          <tr>
+            <td class="bn-label">পিতার নাম</td>
+            <td class="bn-val">মোঃ নূরইসলাম</td>
+            <td class="en-label">Father's Name</td>
+            <td class="en-val">MD NUR ISLAM</td>
+          </tr>
+          <tr>
+            <td class="bn-label">পিতার<br/>জাতীয়তা</td>
+            <td class="bn-val">বাংলাদেশী</td>
+            <td class="en-label">Father's<br/>Nationality</td>
+            <td class="en-val">Bangladeshi</td>
+          </tr>
+        </table>
+
+        <div class="qr-col">
+          <div id="qrBox"></div>
+        </div>
+      </div>
+
+      <div class="footer-copy">
+        © 2026 - Developed and maintained by Office of the Registrar General, Birth and Death Registration
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    // Logo URL পেলে নিচের খালি string-এ বসিয়ে দিলেই হবে
+    const LOGO_URL = "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Government_Seal_of_Bangladesh.svg/1280px-Government_Seal_of_Bangladesh.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail";
+
+    const logoImg = document.getElementById("govLogoImg");
+    const logoPlaceholder = document.getElementById("govLogoPlaceholder");
+    if (LOGO_URL.trim()) {
+      logoImg.src = LOGO_URL.trim();
+      logoImg.style.display = "block";
+      logoPlaceholder.style.display = "none";
+    }
+
+    // Mobile-এও desktop-এর মতো wide layout scale করে দেখানোর জন্য
+    const stage = document.getElementById("stage");
+    const sheet = document.getElementById("sheet");
+    const BASE_WIDTH = 980;
+
+    function fitSheet() {
+      const available = stage.clientWidth || window.innerWidth;
+      const scale = Math.min(1, available / BASE_WIDTH);
+      sheet.style.transformOrigin = "top left";
+      sheet.style.transform = `scale(${scale})`;
+      sheet.style.width = `${BASE_WIDTH}px`;
+      stage.style.height = `${Math.ceil(sheet.getBoundingClientRect().height)}px`;
+    }
+    window.addEventListener("resize", fitSheet);
+    window.addEventListener("load", fitSheet);
+
+    const pageUrl = window.location.href;
+
+    const qrBox = document.getElementById("qrBox");
+    if (typeof QRCode !== "undefined") {
+      new QRCode(qrBox, {
+        text: pageUrl,
+        width: 220,
+        height: 220,
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    } else {
+      const img = document.createElement("img");
+      img.alt = "QR Code";
+      img.src = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=" + encodeURIComponent(pageUrl);
+      qrBox.appendChild(img);
+    }
+    setTimeout(fitSheet, 120);
+  </script>
+</body>
+</html>
